@@ -1,0 +1,7 @@
+# 01 + lowercasing: "Great" and "great" become one feature.
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: false
+stopwords: keep
+normalizer: none

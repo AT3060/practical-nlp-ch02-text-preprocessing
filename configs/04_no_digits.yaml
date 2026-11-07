@@ -1,0 +1,8 @@
+# 03 + remove numbers ("10/10" and "1/10" carry sentiment in reviews!)
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: true
+remove_digits: true
+stopwords: keep
+normalizer: none

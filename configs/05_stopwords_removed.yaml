@@ -1,0 +1,7 @@
+# 03 + remove ALL NLTK stop words (including "not", "no", "n't" ...)
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: true
+stopwords: remove
+normalizer: none

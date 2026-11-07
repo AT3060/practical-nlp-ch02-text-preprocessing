@@ -1,0 +1,8 @@
+# 03 + WordNet lemmatization with NLTK POS tags ("movies" -> "movie", "better" -> "good")
+# Slow: every token gets a part-of-speech tag first.
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: true
+stopwords: keep
+normalizer: wordnet

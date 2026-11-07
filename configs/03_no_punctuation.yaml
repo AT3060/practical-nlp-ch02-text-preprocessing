@@ -1,0 +1,7 @@
+# 02 + remove punctuation tokens. This is the BASE for configs 04-09.
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: true
+stopwords: keep
+normalizer: none

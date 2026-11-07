@@ -1,0 +1,6 @@
+# 03, but tokenized and lemmatized by spaCy (en_core_web_sm). Slow.
+clean: true
+lowercase: true
+remove_punctuation: true
+stopwords: keep
+normalizer: spacy

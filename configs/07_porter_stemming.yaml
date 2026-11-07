@@ -1,0 +1,7 @@
+# 03 + Porter stemming ("movies" -> "movi", "boring" -> "bore")
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: true
+stopwords: keep
+normalizer: porter

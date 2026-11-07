@@ -1,0 +1,8 @@
+# Only text cleanup (HTML, Unicode, URLs, whitespace) + NLTK tokenization.
+# Case, punctuation and all words are kept.
+clean: true
+tokenizer: nltk
+lowercase: false
+remove_punctuation: false
+stopwords: keep
+normalizer: none

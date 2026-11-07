@@ -1,0 +1,7 @@
+# 03 + remove NLTK stop words, but KEEP negations ("not", "no", "n't", "never" ...)
+clean: true
+tokenizer: nltk
+lowercase: true
+remove_punctuation: true
+stopwords: keep_negations
+normalizer: none
