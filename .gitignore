@@ -1,0 +1,25 @@
+# --- Python virtual environment
+.venv/
+venv/
+
+# --- Python cache and build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# --- Jupyter checkpoints
+.ipynb_checkpoints/
+
+# --- Data: downloaded and processed (re-created by the notebooks)
+data/
+
+# --- Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env

@@ -1,0 +1,12 @@
+# .gitattributes - tells Git how to treat files.
+#
+# "text=auto eol=lf" = store text files with Linux line endings (LF) in the
+# repository AND check them out with LF on every system. This removes the
+# "LF will be replaced by CRLF" warnings you saw in Chapter 1, and keeps
+# notebooks identical on Windows and on GitHub's Linux test machines.
+* text=auto eol=lf
+
+# Binary files: never touch them
+*.png binary
+*.jpg binary
+*.gz  binary

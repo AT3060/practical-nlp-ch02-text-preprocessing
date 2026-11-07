@@ -1,0 +1,52 @@
+# pyproject.toml - the modern standard file that describes a Python project.
+# It replaces the older setup.py. pip reads it when you run:
+#     pip install -e ".[dev,notebooks]"
+# -e ("editable") links the installed package to the src/ folder, so changes to
+# the code take effect immediately without reinstalling.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textprep"
+version = "0.1.0"
+description = "A tested text pre-processing toolkit, companion to Chapter 2 of Practical NLP (O'Reilly)"
+readme = "README.md"
+license = "MIT"                       # SPDX licence identifier
+license-files = ["LICENSE"]
+authors = [{ name = "Aref Tawana" }]
+requires-python = ">=3.10"
+# Packages needed to USE textprep
+dependencies = [
+    "beautifulsoup4>=4.12",   # HTML parsing (as in the book)
+    "nltk>=3.9",              # tokenizers, stop words, stemmers, WordNet
+    "spacy>=3.7",             # tokenizer, POS tagging, lemmatization, NER
+    "pyspellchecker>=0.8",    # offline spelling correction
+    "langdetect>=1.0.9",      # language detection
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",      # TF-IDF + Logistic Regression for extrinsic evaluation
+    "scipy>=1.11",            # McNemar significance test
+    "pyyaml>=6.0",            # reading pipeline configs
+]
+
+[project.optional-dependencies]
+# Extra packages, installed only when asked for: pip install -e ".[dev]"
+dev = ["pytest>=8.0"]
+notebooks = [
+    "jupyterlab>=4.0",
+    "ipykernel>=6.29",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+    "ipywidgets>=8.1",        # progress bars inside Jupyter
+    "datasets>=2.19",         # backup download of IMDB if Stanford is unreachable
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]               # the "src layout": the package lives in src/textprep
+
+[tool.pytest.ini_options]
+# Look for tests in tests/ AND run the examples written in the docstrings (">>> ...")
+testpaths = ["tests", "src/textprep"]
+addopts = "--doctest-modules"
