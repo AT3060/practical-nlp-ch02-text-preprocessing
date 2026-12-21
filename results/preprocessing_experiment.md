@@ -1,0 +1,13 @@
+| config                      | steps                                                                            |   test_accuracy |   Δ vs base (points) | p (McNemar vs base)   |   n_features |
+|:----------------------------|:---------------------------------------------------------------------------------|----------------:|---------------------:|:----------------------|-------------:|
+| 00_raw_sklearn              | raw text -> sklearn defaults                                                     |          0.9046 |                -0.4  | 0.1255                |       404296 |
+| 00_clean_sklearn            | clean -> sklearn defaults (= Chapter 1)                                          |          0.9042 |                -0.44 | 0.1007                |       402181 |
+| 01_clean_only               | clean -> nltk tokens                                                             |          0.9026 |                -0.6  | 0.0361                |       435478 |
+| 02_lowercase                | clean -> nltk tokens -> lowercase                                                |          0.9068 |                -0.18 | 0.5066                |       413149 |
+| 03_no_punctuation           | clean -> nltk tokens -> lowercase -> -punctuation                                |          0.9086 |                 0    | (base)                |       396685 |
+| 04_no_digits                | clean -> nltk tokens -> lowercase -> -punctuation -> -digits                     |          0.9088 |                 0.02 | 1.0                   |       393398 |
+| 05_stopwords_removed        | clean -> nltk tokens -> lowercase -> -punctuation -> -stopwords                  |          0.8994 |                -0.92 | 0.0061                |       317045 |
+| 06_stopwords_keep_negations | clean -> nltk tokens -> lowercase -> -punctuation -> -stopwords (keep negations) |          0.8984 |                -1.02 | 0.0016                |       320169 |
+| 07_porter_stemming          | clean -> nltk tokens -> lowercase -> -punctuation -> porter stems                |          0.9046 |                -0.4  | 0.1448                |       363010 |
+| 08_wordnet_lemmas           | clean -> nltk tokens -> WordNet lemmas -> lowercase -> -punctuation              |          0.9004 |                -0.82 | 0.0037                |       362079 |
+| 09_spacy_lemmas             | clean -> spaCy lemmas -> lowercase -> -punctuation                               |          0.8994 |                -0.92 | 0.0015                |       359008 |
