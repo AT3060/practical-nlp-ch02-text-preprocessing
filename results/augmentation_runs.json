@@ -1,0 +1,338 @@
+[
+  {
+    "n_original": 100,
+    "seed": 0,
+    "setting": "no augmentation",
+    "n_training_texts": 100,
+    "test_accuracy": 0.7666
+  },
+  {
+    "n_original": 100,
+    "seed": 0,
+    "setting": "synonyms",
+    "n_training_texts": 300,
+    "test_accuracy": 0.7578
+  },
+  {
+    "n_original": 100,
+    "seed": 0,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 300,
+    "test_accuracy": 0.7634
+  },
+  {
+    "n_original": 100,
+    "seed": 0,
+    "setting": "all five operations",
+    "n_training_texts": 300,
+    "test_accuracy": 0.7662
+  },
+  {
+    "n_original": 100,
+    "seed": 1,
+    "setting": "no augmentation",
+    "n_training_texts": 100,
+    "test_accuracy": 0.6988
+  },
+  {
+    "n_original": 100,
+    "seed": 1,
+    "setting": "synonyms",
+    "n_training_texts": 300,
+    "test_accuracy": 0.7004
+  },
+  {
+    "n_original": 100,
+    "seed": 1,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 300,
+    "test_accuracy": 0.698
+  },
+  {
+    "n_original": 100,
+    "seed": 1,
+    "setting": "all five operations",
+    "n_training_texts": 300,
+    "test_accuracy": 0.695
+  },
+  {
+    "n_original": 100,
+    "seed": 2,
+    "setting": "no augmentation",
+    "n_training_texts": 100,
+    "test_accuracy": 0.7288
+  },
+  {
+    "n_original": 100,
+    "seed": 2,
+    "setting": "synonyms",
+    "n_training_texts": 300,
+    "test_accuracy": 0.7218
+  },
+  {
+    "n_original": 100,
+    "seed": 2,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 300,
+    "test_accuracy": 0.728
+  },
+  {
+    "n_original": 100,
+    "seed": 2,
+    "setting": "all five operations",
+    "n_training_texts": 300,
+    "test_accuracy": 0.727
+  },
+  {
+    "n_original": 250,
+    "seed": 0,
+    "setting": "no augmentation",
+    "n_training_texts": 250,
+    "test_accuracy": 0.7692
+  },
+  {
+    "n_original": 250,
+    "seed": 0,
+    "setting": "synonyms",
+    "n_training_texts": 750,
+    "test_accuracy": 0.7672
+  },
+  {
+    "n_original": 250,
+    "seed": 0,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 750,
+    "test_accuracy": 0.7728
+  },
+  {
+    "n_original": 250,
+    "seed": 0,
+    "setting": "all five operations",
+    "n_training_texts": 750,
+    "test_accuracy": 0.772
+  },
+  {
+    "n_original": 250,
+    "seed": 1,
+    "setting": "no augmentation",
+    "n_training_texts": 250,
+    "test_accuracy": 0.785
+  },
+  {
+    "n_original": 250,
+    "seed": 1,
+    "setting": "synonyms",
+    "n_training_texts": 750,
+    "test_accuracy": 0.7846
+  },
+  {
+    "n_original": 250,
+    "seed": 1,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 750,
+    "test_accuracy": 0.784
+  },
+  {
+    "n_original": 250,
+    "seed": 1,
+    "setting": "all five operations",
+    "n_training_texts": 750,
+    "test_accuracy": 0.7858
+  },
+  {
+    "n_original": 250,
+    "seed": 2,
+    "setting": "no augmentation",
+    "n_training_texts": 250,
+    "test_accuracy": 0.7724
+  },
+  {
+    "n_original": 250,
+    "seed": 2,
+    "setting": "synonyms",
+    "n_training_texts": 750,
+    "test_accuracy": 0.7732
+  },
+  {
+    "n_original": 250,
+    "seed": 2,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 750,
+    "test_accuracy": 0.7764
+  },
+  {
+    "n_original": 250,
+    "seed": 2,
+    "setting": "all five operations",
+    "n_training_texts": 750,
+    "test_accuracy": 0.776
+  },
+  {
+    "n_original": 500,
+    "seed": 0,
+    "setting": "no augmentation",
+    "n_training_texts": 500,
+    "test_accuracy": 0.8162
+  },
+  {
+    "n_original": 500,
+    "seed": 0,
+    "setting": "synonyms",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.8188
+  },
+  {
+    "n_original": 500,
+    "seed": 0,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.8152
+  },
+  {
+    "n_original": 500,
+    "seed": 0,
+    "setting": "all five operations",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.8156
+  },
+  {
+    "n_original": 500,
+    "seed": 1,
+    "setting": "no augmentation",
+    "n_training_texts": 500,
+    "test_accuracy": 0.8184
+  },
+  {
+    "n_original": 500,
+    "seed": 1,
+    "setting": "synonyms",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.8222
+  },
+  {
+    "n_original": 500,
+    "seed": 1,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.8216
+  },
+  {
+    "n_original": 500,
+    "seed": 1,
+    "setting": "all five operations",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.8206
+  },
+  {
+    "n_original": 500,
+    "seed": 2,
+    "setting": "no augmentation",
+    "n_training_texts": 500,
+    "test_accuracy": 0.7934
+  },
+  {
+    "n_original": 500,
+    "seed": 2,
+    "setting": "synonyms",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.7902
+  },
+  {
+    "n_original": 500,
+    "seed": 2,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.7888
+  },
+  {
+    "n_original": 500,
+    "seed": 2,
+    "setting": "all five operations",
+    "n_training_texts": 1500,
+    "test_accuracy": 0.7932
+  },
+  {
+    "n_original": 1000,
+    "seed": 0,
+    "setting": "no augmentation",
+    "n_training_texts": 1000,
+    "test_accuracy": 0.8354
+  },
+  {
+    "n_original": 1000,
+    "seed": 0,
+    "setting": "synonyms",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8422
+  },
+  {
+    "n_original": 1000,
+    "seed": 0,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8424
+  },
+  {
+    "n_original": 1000,
+    "seed": 0,
+    "setting": "all five operations",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8396
+  },
+  {
+    "n_original": 1000,
+    "seed": 1,
+    "setting": "no augmentation",
+    "n_training_texts": 1000,
+    "test_accuracy": 0.8404
+  },
+  {
+    "n_original": 1000,
+    "seed": 1,
+    "setting": "synonyms",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.842
+  },
+  {
+    "n_original": 1000,
+    "seed": 1,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8422
+  },
+  {
+    "n_original": 1000,
+    "seed": 1,
+    "setting": "all five operations",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8406
+  },
+  {
+    "n_original": 1000,
+    "seed": 2,
+    "setting": "no augmentation",
+    "n_training_texts": 1000,
+    "test_accuracy": 0.8392
+  },
+  {
+    "n_original": 1000,
+    "seed": 2,
+    "setting": "synonyms",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8334
+  },
+  {
+    "n_original": 1000,
+    "seed": 2,
+    "setting": "EDA (swap + delete)",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8468
+  },
+  {
+    "n_original": 1000,
+    "seed": 2,
+    "setting": "all five operations",
+    "n_training_texts": 3000,
+    "test_accuracy": 0.8446
+  }
+]
