@@ -53,12 +53,50 @@ pipe.describe()
 
 ## Results
 
-<!-- Paste the tables from results/preprocessing_experiment.md and results/augmentation.md here after running notebooks 03 and 04 -->
+### 1 · Which pre-processing steps help? (notebook 03)
 
-*Run notebooks 03 and 04 to fill in this section (see "How to run").*
+Same model for every variant: TF-IDF (unigrams + bigrams) + Logistic Regression, C tuned on the validation set. IMDB split: 22,500 train / 2,500 validation / 5,000 test. Configs 04–09 each change **one** step compared with the base config 03. *p* is McNemar's test against the base.
+
+| Config | Steps | Test accuracy | Δ vs base (pts) | p | Features |
+|---|---|---:|---:|---:|---:|
+| 00_raw_sklearn | raw text → sklearn defaults | 0.9046 | −0.40 | 0.126 | 404,296 |
+| 00_clean_sklearn | clean → sklearn defaults (= Chapter 1) | 0.9042 | −0.44 | 0.101 | 402,181 |
+| 01_clean_only | clean → NLTK tokens | 0.9026 | −0.60 | 0.036 | 435,478 |
+| 02_lowercase | … → lowercase | 0.9068 | −0.18 | 0.507 | 413,149 |
+| **03_no_punctuation (base)** | … → lowercase → −punctuation | **0.9086** | 0 | – | 396,685 |
+| 04_no_digits | base → −digits | 0.9088 | +0.02 | 1.000 | 393,398 |
+| 05_stopwords_removed | base → −stop words | 0.8994 | −0.92 | 0.006 | 317,045 |
+| 06_stopwords_keep_negations | base → −stop words, keep negations | 0.8984 | −1.02 | 0.002 | 320,169 |
+| 07_porter_stemming | base → Porter stems | 0.9046 | −0.40 | 0.145 | 363,010 |
+| 08_wordnet_lemmas | WordNet lemmas instead of tokens | 0.9004 | −0.82 | 0.004 | 362,079 |
+| 09_spacy_lemmas | spaCy lemmas instead of tokens | 0.8994 | −0.92 | 0.002 | 359,008 |
+
+![Pre-processing experiment](figures/preprocessing_experiment.png)
+
+### 2 · Does data augmentation replace missing labels? (notebook 04)
+
+Same model, trained on 100–1,000 original reviews; each augmentation setting adds two augmented copies per review (3× the training texts). Mean test accuracy over 3 random subsets:
+
+| Original reviews | No augmentation | Synonyms | EDA (swap + delete) | All five operations |
+|---:|---:|---:|---:|---:|
+| 100 | **0.7314** | 0.7267 | 0.7298 | 0.7294 |
+| 250 | 0.7755 | 0.7750 | 0.7777 | **0.7779** |
+| 500 | 0.8093 | **0.8104** | 0.8085 | 0.8098 |
+| 1,000 | 0.8383 | 0.8392 | **0.8438** | 0.8416 |
+
+![Augmentation experiment](figures/augmentation.png)
+
+Full numbers: [`results/`](results/).
 
 ### Key findings
-<!-- 3–5 bullet points in your own words, based on your results -->
+
+- **Light pre-processing wins.** Cleanup, tokenization, lowercasing and punctuation removal give the best accuracy (0.9086). No further step improves on it.
+- **Removing stop words hurts** (−0.9 points, p = 0.006), even though it shrinks the vocabulary by 20 %. **Keeping negations does not rescue it** (−1.0 points): other stop words such as *but*, *too*, *very* and *only* also carry sentiment, especially inside bigrams.
+- **Lemmatization hurts and is expensive.** WordNet (−0.8) and spaCy (−0.9) are both significantly worse than the base, and spaCy needed about 50 minutes of pre-processing versus 3–11 minutes for the NLTK configs. Stemming, digit removal and HTML cleanup make no significant difference.
+- **Augmentation barely moves a linear model.** All gains are below 0.6 points. Which 100 reviews you happen to sample matters far more: the standard deviation across subsets is about 3.4 points, versus less than 0.5 points between augmentation settings. Only at 1,000 reviews does EDA give a small gain in all three subsets (+0.55 points on average). Labelling 900 more real reviews adds 10.7 points.
+- **Caveats:** one train/test split, 10 comparisons against the base. With a Bonferroni correction (α = 0.005), configs 06, 08 and 09 stay significant; 05 is borderline.
+
+**Lesson:** pre-processing is not "the more, the better". Measure each step on your own task.
 
 ## Project structure
 
@@ -95,8 +133,8 @@ NLTK data packages (stop words, WordNet, Punkt, POS tagger) are downloaded autom
 
 ## What I learned
 
-- **Cleanup first:** a real HTML parser and Unicode normalization remove artefacts that would otherwise become features.
-- **There is no universal pre-processing:** NLTK's stop-word list contains negations, which matter for sentiment; and German umlauts must not be stripped.
+- **Cleanup is good hygiene, not a magic accuracy boost:** a real HTML parser and Unicode normalization remove artefacts such as `<br />`, but for TF-IDF on IMDB they changed accuracy by less than half a point.
+- **There is no universal pre-processing:** steps that are standard in tutorials (stop-word removal, lemmatization) made this sentiment classifier measurably worse; and German umlauts must not be stripped.
 - **Measure, don't assume:** extrinsic evaluation with a fixed model and a significance test shows which steps are worth their cost.
 - **Engineering practice:** a `src/` layout, `pyproject.toml`, YAML configs, `pytest` with docstring tests, and CI with GitHub Actions.
 
